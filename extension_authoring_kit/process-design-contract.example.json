@@ -1,0 +1,30 @@
+{
+  "schema": "simio.process_design_contract.v1",
+  "contract_id": "bicycle-wip-logger",
+  "contract_version": "2026.07",
+  "template_id": "bicycle-template",
+  "template_version": "2026.06",
+  "trigger": "BeforeProcessing",
+  "implementation": {
+    "kind": "extension_backed_fragment",
+    "fragment_id": "extension_backed_wip_logger"
+  },
+  "parameters": {
+    "target_table": "WipLog",
+    "entity_state": "ModelEntity.Priority"
+  },
+  "expected_outputs": [
+    {
+      "table_name": "WipLog",
+      "fields": ["Entity", "Time", "StateValue"]
+    }
+  ],
+  "validation_rules": {
+    "require_extension_available": true,
+    "run_without_design_errors": true,
+    "desktop_open_proof_required_for_desktop_valid": true
+  },
+  "known_limitations": [
+    "The contract selects and parameterizes a precompiled User Extension; it does not describe internal Simio Step/token-flow logic."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "simio.simulation_evidence.v1",
+  "evidence_id": "sim_evd_example_partial",
+  "source": "simio",
+  "created_at": "2026-06-29T00:00:00+00:00",
+  "context": {
+    "run_id": "run-partial",
+    "scenario_id": null,
+    "external_refs": {}
+  },
+  "model_ref": {
+    "model_id": "example-model",
+    "model_name": "Model",
+    "template_version": null
+  },
+  "artifacts": {
+    "source_model_path": null,
+    "scenario_model_path": null,
+    "result_model_path": "runs/partial-result.spfx"
+  },
+  "status": {
+    "result_model_exists": true,
+    "result_parsed": true,
+    "business_output_parsed": false
+  },
+  "feasibility": {
+    "conclusion": "available_with_warnings",
+    "reasons": ["Runtime .stats files were detected but not decoded."]
+  },
+  "kpis": {
+    "scheduled_operation_count": null,
+    "resource_operation_counts": [],
+    "top_loaded_resources": [],
+    "unavailable": ["queue_time", "wip_curve", "throughput_statistics"]
+  },
+  "coverage": {
+    "manufacturing_orders_output": "unavailable",
+    "stats": "detected_not_decoded"
+  },
+  "warnings": ["Runtime .stats files were detected but not decoded."],
+  "business_summary": {
+    "headline": "Simulation result is available. Review warnings before treating the evidence as release-ready.",
+    "recommended_action": "Review warnings and unavailable KPI coverage before business release."
+  }
+}

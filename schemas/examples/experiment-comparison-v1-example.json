@@ -1,0 +1,57 @@
+{
+  "schema": "simio.experiment_comparison.v1",
+  "objective_key": "cost",
+  "objective_sense": "minimize",
+  "baseline_id": "base",
+  "experiments": [
+    {
+      "experiment_id": "base",
+      "name": "base",
+      "objective_key": "cost",
+      "objective_sense": "minimize",
+      "replications": [
+        {"replication": 1, "cost": 10.0},
+        {"replication": 2, "cost": 12.0},
+        {"replication": 3, "cost": 11.0}
+      ],
+      "summary": {
+        "replication_count": 3,
+        "mean": 11.0,
+        "min": 10.0,
+        "max": 12.0,
+        "stddev": 1.0,
+        "ci95_half_width": 1.1316065276116665
+      },
+      "source": "provided"
+    },
+    {
+      "experiment_id": "alt",
+      "name": "alt",
+      "objective_key": "cost",
+      "objective_sense": "minimize",
+      "replications": [
+        {"replication": 1, "cost": 8.0},
+        {"replication": 2, "cost": 9.0},
+        {"replication": 3, "cost": 7.0}
+      ],
+      "summary": {
+        "replication_count": 3,
+        "mean": 8.0,
+        "min": 7.0,
+        "max": 9.0,
+        "stddev": 1.0,
+        "ci95_half_width": 1.1316065276116665
+      },
+      "source": "provided"
+    }
+  ],
+  "ranking": [
+    {"rank": 1, "experiment_id": "alt", "objective_mean": 8.0},
+    {"rank": 2, "experiment_id": "base", "objective_mean": 11.0}
+  ],
+  "deltas": [
+    {"experiment_id": "base", "baseline_id": "base", "objective_delta": 0.0},
+    {"experiment_id": "alt", "baseline_id": "base", "objective_delta": -3.0}
+  ],
+  "warnings": []
+}

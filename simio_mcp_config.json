@@ -1,0 +1,190 @@
+{
+  "extension_registry": {
+    "wip_logger_extension": {
+      "extension_id": "wip_logger_extension",
+      "name": "WipLoggerStep",
+      "version": "0.1.0",
+      "assembly_name": "Company.Simio.WipLogger.dll",
+      "extension_type": "IStepDefinition",
+      "required_interfaces": ["SimioAPI.Extensions.IStepDefinition"],
+      "install_paths": ["extensions\\Company.Simio.WipLogger.dll"],
+      "known_limitations": [
+        "Example registry entry for extension-backed Process fragments; the DLL is not bundled with this repository.",
+        "MCP validates installation and interface evidence only; deep Process semantics must be implemented inside the precompiled User Extension."
+      ]
+    }
+  },
+  "template_registry": {
+    "bicycle-template": {
+      "template_id": "bicycle-template",
+      "template_version": "2026.06",
+      "source_model_path": "model\\SchedulingBicycleAssembly.spfx",
+      "supported_tables": ["ManufacturingOrders", "Routings"],
+      "expected_outputs": ["ManufacturingOrdersOutput"],
+      "time_unit_policy": {
+        "default_time_unit": "Minutes"
+      },
+      "known_limitations": [
+        "Desktop visual validation is separate.",
+        "Controlled Process fragments only copy registered shallow operations; they do not generate Add-on Process, standalone Process, or Step logic."
+      ],
+      "validation_checklist": [
+        "TableStates.sqlite present",
+        "ManufacturingOrdersOutput parsed",
+        "Plan run without design-error tolerance"
+      ],
+      "result_mapping_id": "bicycle-template",
+      "process_capabilities": [
+        {
+          "capability_id": "processing_time",
+          "kind": "scalar_property",
+          "property_name": "ProcessingTime",
+          "write_policy": "controlled",
+          "safe_probe_value": "1",
+          "requires_run_verification": true
+        },
+        {
+          "capability_id": "process_type",
+          "kind": "scalar_property",
+          "property_name": "ProcessType",
+          "write_policy": "read_only_until_verified"
+        },
+        {
+          "capability_id": "before_processing_addon_process",
+          "kind": "addon_process_ref",
+          "property_name": "BeforeProcessingAddOnProcess",
+          "write_policy": "read_only"
+        },
+        {
+          "capability_id": "after_processing_addon_process",
+          "kind": "addon_process_ref",
+          "property_name": "AfterProcessingAddOnProcess",
+          "write_policy": "read_only"
+        },
+        {
+          "capability_id": "assignments_before_processing",
+          "kind": "assignment_collection",
+          "property_name": "AssignmentsBeforeProcessing",
+          "write_policy": "controlled",
+          "assignment_field_map": {
+            "state": "AssignmentsBeforeProcessingStateVariableName",
+            "expression": "AssignmentsBeforeProcessingNewValue"
+          },
+          "allowed_assignment_fields": ["AssignmentsBeforeProcessingStateVariableName", "AssignmentsBeforeProcessingNewValue"],
+          "safe_probe_assignment": {
+            "state": "ModelEntity.Priority",
+            "expression": "0"
+          },
+          "requires_run_verification": true
+        },
+        {
+          "capability_id": "assignments_after_processing",
+          "kind": "assignment_collection",
+          "property_name": "AssignmentsAfterProcessing",
+          "write_policy": "read_only"
+        },
+        {
+          "capability_id": "processing_tasks",
+          "kind": "task_collection",
+          "property_name": "ProcessingTasks",
+          "write_policy": "read_only"
+        }
+      ],
+      "process_fragments": [
+        {
+          "fragment_id": "before_processing_priority_assignment",
+          "fragment_version": "2026.07",
+          "name": "Before Processing Priority Assignment",
+          "description": "Append a before-processing state assignment row using the validated AssignmentsBeforeProcessing capability.",
+          "defaults": {
+            "state": "ModelEntity.Priority",
+            "expression": "0"
+          },
+          "known_limitations": [
+            "Copies a registered Assignment-row pattern only; it does not create standalone Process steps."
+          ],
+          "operations": [
+            {
+              "operation_id": "append_before_processing_assignment",
+              "type": "assignment_append",
+              "capability_id": "assignments_before_processing",
+              "assignment": {
+                "state": "${state}",
+                "expression": "${expression}"
+              }
+            }
+          ]
+        },
+        {
+          "fragment_id": "processing_time_with_priority_assignment",
+          "fragment_version": "2026.07",
+          "name": "Processing Time With Priority Assignment",
+          "description": "Set ProcessingTime and append a before-processing priority assignment as one controlled fragment.",
+          "defaults": {
+            "processing_time": "1",
+            "state": "ModelEntity.Priority",
+            "expression": "0"
+          },
+          "known_limitations": [
+            "Runs through shallow property and Assignment-row APIs only."
+          ],
+          "operations": [
+            {
+              "operation_id": "set_processing_time",
+              "type": "scalar_property_update",
+              "capability_id": "processing_time",
+              "value": "${processing_time}"
+            },
+            {
+              "operation_id": "append_before_processing_assignment",
+              "type": "assignment_append",
+              "capability_id": "assignments_before_processing",
+              "assignment": {
+                "state": "${state}",
+                "expression": "${expression}"
+              }
+            }
+          ]
+        },
+        {
+          "fragment_id": "extension_backed_wip_logger",
+          "fragment_version": "2026.07",
+          "kind": "extension_backed_process_fragment",
+          "name": "Extension-backed WIP Logger",
+          "description": "Validate a precompiled Simio User Extension that owns deep WIP logging logic before a host applies the corresponding model template.",
+          "required_extension": {
+            "extension_id": "wip_logger_extension",
+            "interface": "SimioAPI.Extensions.IStepDefinition"
+          },
+          "defaults": {
+            "target_table": "WipLog",
+            "entity_state": "ModelEntity.Priority"
+          },
+          "parameter_table": {
+            "model_name": "Model",
+            "table_name": "ExtensionParameters",
+            "key_field": "ParameterName",
+            "value_field": "Value",
+            "allowed_parameters": ["target_table", "entity_state"],
+            "allow_add_fields": false
+          },
+          "known_limitations": [
+            "This fragment is a validation contract for a precompiled User Extension; this MCP does not generate internal Simio Process steps.",
+            "Applying the deep Process behavior requires the extension DLL to be installed and referenced by the Simio model/template."
+          ],
+          "operations": [
+            {
+              "operation_id": "validate_wip_logger_extension",
+              "type": "extension_reference",
+              "extension_id": "wip_logger_extension",
+              "parameters": {
+                "target_table": "${target_table}",
+                "entity_state": "${entity_state}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

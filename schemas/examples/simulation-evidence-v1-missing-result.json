@@ -1,0 +1,44 @@
+{
+  "schema": "simio.simulation_evidence.v1",
+  "evidence_id": "sim_evd_example_missing",
+  "source": "simio",
+  "created_at": "2026-06-29T00:00:00+00:00",
+  "context": {
+    "run_id": "run-missing",
+    "scenario_id": null,
+    "external_refs": {}
+  },
+  "model_ref": {
+    "model_id": "example-model",
+    "model_name": "Model",
+    "template_version": null
+  },
+  "artifacts": {
+    "source_model_path": "model/example.spfx",
+    "scenario_model_path": null,
+    "result_model_path": "runs/missing-result.spfx"
+  },
+  "status": {
+    "result_model_exists": false,
+    "result_parsed": false,
+    "business_output_parsed": false
+  },
+  "feasibility": {
+    "conclusion": "result_unavailable",
+    "reasons": ["Result model path does not exist."]
+  },
+  "kpis": {
+    "scheduled_operation_count": null,
+    "resource_operation_counts": [],
+    "top_loaded_resources": [],
+    "unavailable": ["resource_utilization", "queue_time", "wip_curve"]
+  },
+  "coverage": {
+    "manufacturing_orders_output": "unavailable"
+  },
+  "warnings": ["Result model path does not exist."],
+  "business_summary": {
+    "headline": "Simulation result is available. Review warnings before treating the evidence as release-ready.",
+    "recommended_action": "Review warnings and unavailable KPI coverage before business release."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "simio.simulation_evidence.v1",
+  "evidence_id": "sim_evd_example_unavailable",
+  "source": "simio",
+  "created_at": "2026-06-29T00:00:00+00:00",
+  "context": {
+    "run_id": "run-unavailable",
+    "scenario_id": "scenario-kpi-gap",
+    "external_refs": {}
+  },
+  "model_ref": {
+    "model_id": "example-model",
+    "model_name": "Model",
+    "template_version": "v1"
+  },
+  "artifacts": {
+    "source_model_path": "model/example.spfx",
+    "scenario_model_path": "runs/example-scenario.spfx",
+    "result_model_path": "runs/example-result.spfx"
+  },
+  "status": {
+    "result_model_exists": true,
+    "result_parsed": true,
+    "business_output_parsed": true
+  },
+  "feasibility": {
+    "conclusion": "feasible_with_available_evidence",
+    "reasons": []
+  },
+  "kpis": {
+    "scheduled_operation_count": 1,
+    "resource_operation_counts": [],
+    "top_loaded_resources": [],
+    "unavailable": ["resource_utilization", "queue_time", "wip_curve", "busy_time", "blocked_time", "starved_time"]
+  },
+  "coverage": {
+    "manufacturing_orders_output": "parsed",
+    "resource_logs": "detected_not_decoded",
+    "stats": "detected_not_decoded"
+  },
+  "warnings": [],
+  "business_summary": {
+    "headline": "Simulation produced 1 scheduled operation row(s).",
+    "recommended_action": "Review warnings and unavailable KPI coverage before business release."
+  }
+}

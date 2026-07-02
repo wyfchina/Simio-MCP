@@ -1,0 +1,23 @@
+[project]
+name = "simio-mcp"
+version = "0.1.0"
+description = "Local MCP server for Simio .NET API automation"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4"]
+readme = "README.md"
+authors = [{name = "Simio MCP"}]
+
+[project.scripts]
+simio-mcp = "simio_mcp.server:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["simio_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "licensed_simio: tests that require a local licensed Simio installation",
+]

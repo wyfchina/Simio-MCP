@@ -1,0 +1,10 @@
+.pytest_cache/
+.tmp/
+.tmp_*.sqlite
+__pycache__/
+*.pyc
+dotnet/bin/
+output/
+runs/
+extensions/*.dll
+material/*.pdf

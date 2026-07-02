@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simio.process_design_contract.v1",
+  "type": "object",
+  "required": ["trigger", "implementation", "parameters"],
+  "properties": {
+    "schema": {"const": "simio.process_design_contract.v1"},
+    "contract_id": {"type": "string"},
+    "contract_version": {"type": "string"},
+    "template_id": {"type": "string"},
+    "template_version": {"type": "string"},
+    "trigger": {
+      "type": "string",
+      "enum": ["BeforeProcessing", "AfterProcessing", "Entered", "Exited", "Processing", "RunInitialized", "RunEnding"]
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["kind", "fragment_id"],
+      "properties": {
+        "kind": {"const": "extension_backed_fragment"},
+        "fragment_id": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "parameters": {"type": "object"},
+    "expected_outputs": {"type": "array", "items": {"type": "object"}},
+    "validation_rules": {"type": "object"},
+    "known_limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "not": {
+    "anyOf": [
+      {"required": ["steps"]},
+      {"required": ["process_steps"]},
+      {"required": ["token_flow"]},
+      {"required": ["addon_process_xml"]},
+      {"required": ["process_xml"]},
+      {"required": ["freeform_process"]},
+      {"required": ["internal_process_logic"]}
+    ]
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simio-mcp.local/schemas/simulation-evidence-v1.schema.json",
+  "title": "Simio Simulation Evidence v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "evidence_id",
+    "source",
+    "context",
+    "model_ref",
+    "artifacts",
+    "status",
+    "feasibility",
+    "kpis",
+    "coverage",
+    "warnings",
+    "business_summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "simio.simulation_evidence.v1"
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "source": {
+      "const": "simio"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "run_id": { "type": ["string", "null"] },
+        "scenario_id": { "type": ["string", "null"] },
+        "external_refs": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "model_ref": {
+      "type": "object",
+      "properties": {
+        "model_id": { "type": ["string", "null"] },
+        "model_name": { "type": "string" },
+        "template_version": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "source_model_path": { "type": ["string", "null"] },
+        "scenario_model_path": { "type": ["string", "null"] },
+        "result_model_path": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "result_model_exists": { "type": "boolean" },
+        "result_parsed": { "type": "boolean" },
+        "business_output_parsed": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "feasibility": {
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "type": "string",
+          "enum": [
+            "feasible_with_available_evidence",
+            "available_with_warnings",
+            "result_available_without_business_output",
+            "result_unavailable"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "kpis": {
+      "type": "object",
+      "properties": {
+        "scheduled_operation_count": { "type": ["integer", "null"] },
+        "first_scheduled_start": { "type": ["string", "null"] },
+        "last_scheduled_end": { "type": ["string", "null"] },
+        "makespan_minutes": { "type": ["number", "null"] },
+        "total_scheduled_quantity": { "type": ["number", "null"] },
+        "resource_operation_counts": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "top_loaded_resources": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "total_scheduled_processing_minutes": { "type": ["number", "null"] },
+        "resource_scheduled_minutes": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "top_loaded_resources_by_scheduled_minutes": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "order_count": { "type": ["integer", "null"] },
+        "orders_with_ship_date": { "type": ["integer", "null"] },
+        "on_time_order_count": { "type": ["integer", "null"] },
+        "late_order_count": { "type": ["integer", "null"] },
+        "total_lateness_minutes": { "type": ["number", "null"] },
+        "max_lateness_minutes": { "type": ["number", "null"] },
+        "average_lateness_minutes": { "type": ["number", "null"] },
+        "top_routing_operations": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "resource_state_row_count": { "type": ["integer", "null"] },
+        "unavailable": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "semantic_evidence": {
+      "type": "object",
+      "properties": {
+        "resolved_operation_count": { "type": "integer" },
+        "resolved_operations_sample": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "routing_operation_counts": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "top_routing_operations": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "order_delivery": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "unresolved_reference_counts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "business_summary": {
+      "type": "object",
+      "properties": {
+        "headline": { "type": "string" },
+        "recommended_action": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "raw_evidence_summary": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

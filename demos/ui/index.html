@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simio MCP Demo Console</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="mark">SM</div>
+          <div>
+            <h1>Simio MCP</h1>
+            <p>仿真集成演示台</p>
+          </div>
+        </div>
+
+        <nav class="workflow-list" aria-label="Demo workflows">
+          <button class="workflow is-active" data-action="overview">
+            <span class="icon">⌁</span><span>总览</span>
+          </button>
+          <button class="workflow" data-action="health">
+            <span class="icon">✓</span><span>健康检查</span>
+          </button>
+          <button class="workflow" data-action="inspect">
+            <span class="icon">▦</span><span>模型检查</span>
+          </button>
+          <button class="workflow" data-action="evidence">
+            <span class="icon">◷</span><span>生成 Evidence</span>
+          </button>
+          <button class="workflow" data-action="runtime">
+            <span class="icon">≋</span><span>运行日志语义</span>
+          </button>
+          <button class="workflow" data-action="experiment">
+            <span class="icon">≏</span><span>实验决策规则</span>
+          </button>
+          <button class="workflow" data-action="desktop">
+            <span class="icon">□</span><span>Desktop 门禁</span>
+          </button>
+          <button class="workflow" data-action="metrics">
+            <span class="icon">↟</span><span>观测指标</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local Host Demo</p>
+            <h2>Simio 仿真 MCP 工作台</h2>
+          </div>
+          <div class="status-strip">
+            <span id="rootPath" class="chip">workspace</span>
+            <span id="lastStatus" class="chip neutral">ready</span>
+          </div>
+        </header>
+
+        <section class="control-band">
+          <label>
+            <span>源模型</span>
+            <select id="sourceModel"></select>
+          </label>
+          <label>
+            <span>结果模型</span>
+            <select id="resultModel"></select>
+          </label>
+          <label>
+            <span>MCP Tool</span>
+            <select id="toolSelect"></select>
+          </label>
+          <button id="runTool" class="primary">运行</button>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key values">
+          <div class="kpi">
+            <span>结论</span>
+            <strong id="kpiConclusion">未运行</strong>
+          </div>
+          <div class="kpi">
+            <span>操作数</span>
+            <strong id="kpiOps">-</strong>
+          </div>
+          <div class="kpi">
+            <span>Queue / WIP</span>
+            <strong id="kpiQueue">-</strong>
+          </div>
+          <div class="kpi">
+            <span>Evidence</span>
+            <strong id="kpiEvidence">-</strong>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel call-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Request</p>
+                <h3>调用参数</h3>
+              </div>
+              <button id="formatArgs" class="ghost">格式化</button>
+            </div>
+            <textarea id="argsEditor" spellcheck="false"></textarea>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Business View</p>
+                <h3>业务解释</h3>
+              </div>
+            </div>
+            <div id="explanation" class="explanation">
+              选择左侧工作流后运行。这里会用确定性规则把 MCP 返回结果转成演示用业务说明。
+            </div>
+          </div>
+
+          <div class="panel wide">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Response</p>
+                <h3>结构化结果</h3>
+              </div>
+              <button id="copyJson" class="ghost">复制 JSON</button>
+            </div>
+            <pre id="jsonOutput">{}</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js?v=2"></script>
+  </body>
+</html>
